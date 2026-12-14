@@ -12,9 +12,14 @@ dotenv.config({ path: fileURLToPath(new URL("./.env", import.meta.url)) });
 const app = express();
 const PORT = 3000;
 
+const allowedOrigins = (process.env.CORS_ORIGINS || "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 app.use(
   cors({
-    origin: ["http://localhost:5173", "https://client-dkzr.onrender.com"]
+    origin: allowedOrigins,
   })
 );
 app.use(express.json());
